@@ -1,5 +1,5 @@
 import './App.css';
-import { useState } from 'react';
+import { useState, useCallback } from 'react';
 import { Searchbar } from './comps/Searchbar';
 import { ImageGallery } from './comps/ImageGallery';
 import { Button } from './comps/Button';
@@ -35,13 +35,13 @@ function App() {
     }
   };
 
-  const openModal = (url) => {
+  const openModal = useCallback((url) => {
     setActiveImage(url);
-  };
+  }, []);
 
-  const closeModal = () => {
+  const closeModal = useCallback(() => {
     setActiveImage(null);
-  };
+  }, []);
 
   const paginationClick = async () => {
     const nextPage = page + 1;
